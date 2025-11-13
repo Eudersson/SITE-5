@@ -26,7 +26,7 @@ function adicionarTarefa() {
   spanTarefa.textContent = tarefa;
   novaTarefa.appendChild(spanTarefa);
 
-  // Adiciona imagem inicial (se o usuário enviou no input principal)
+  
   const file = inputArquivo.files[0];
   if (file) {
     const reader = new FileReader();
@@ -40,12 +40,12 @@ function adicionarTarefa() {
     reader.readAsDataURL(file);
   }
 
-  // === NOVO: Botão para adicionar/alterar imagem depois ===
+ 
   const botaoImagem = document.createElement("button");
   botaoImagem.textContent = "Imagem";
   botaoImagem.className = "botao-imagem";
 
-  // input invisível para selecionar a imagem
+
   const inputImg = document.createElement("input");
   inputImg.type = "file";
   inputImg.accept = "image/png, image/jpeg";
@@ -60,7 +60,7 @@ function adicionarTarefa() {
     if (file) {
       const reader = new FileReader();
       reader.onload = e => {
-        // verifica se já existe uma imagem
+       
         let img = novaTarefa.querySelector("img");
         if (!img) {
           img = document.createElement("img");
@@ -68,7 +68,7 @@ function adicionarTarefa() {
           img.style.marginLeft = "10px";
           novaTarefa.insertBefore(img, spanTarefa.nextSibling);
         }
-        img.src = e.target.result; // troca a imagem
+        img.src = e.target.result;
         mensagem.textContent = "Imagem adicionada/atualizada!";
         mensagem.style.color = "green";
       };
@@ -76,7 +76,7 @@ function adicionarTarefa() {
     }
   });
 
-  // Botões padrão
+ 
   const botaoEditar = document.createElement("button");
   botaoEditar.textContent = "Editar";
   botaoEditar.className = "botao-editar";
@@ -120,7 +120,7 @@ function adicionarTarefa() {
     if (proximo) listaTarefas.insertBefore(proximo, novaTarefa);
   };
 
-  // adiciona todos os botões
+  
   novaTarefa.append(botaoImagem, botaoEditar, botaoExcluir, botaoSubir, botaoDescer, inputImg);
   listaTarefas.appendChild(novaTarefa);
 
