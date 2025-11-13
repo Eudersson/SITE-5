@@ -6,7 +6,6 @@ function adicionarTarefa() {
 
   const tarefa = inputTarefa.value.trim();
 
-  // validações
   if (tarefa === "") {
     mensagem.textContent = "Digite uma tarefa para adicioná-la à sua lista!";
     mensagem.style.color = "red";
@@ -19,17 +18,15 @@ function adicionarTarefa() {
     return;
   }
 
-  // sucesso
   mensagem.textContent = "Tarefa adicionada com sucesso!";
   mensagem.style.color = "green";
 
-  // cria novo item da lista
   const novaTarefa = document.createElement("li");
   const spanTarefa = document.createElement("span");
   spanTarefa.textContent = tarefa;
   novaTarefa.appendChild(spanTarefa);
 
-  // adiciona imagem (se houver)
+  // Adiciona imagem inicial (se o usuário enviou no input principal)
   const file = inputArquivo.files[0];
   if (file) {
     const reader = new FileReader();
@@ -43,7 +40,43 @@ function adicionarTarefa() {
     reader.readAsDataURL(file);
   }
 
-  // botão editar
+  // === NOVO: Botão para adicionar/alterar imagem depois ===
+  const botaoImagem = document.createElement("button");
+  botaoImagem.textContent = "Imagem";
+  botaoImagem.className = "botao-imagem";
+
+  // input invisível para selecionar a imagem
+  const inputImg = document.createElement("input");
+  inputImg.type = "file";
+  inputImg.accept = "image/png, image/jpeg";
+  inputImg.style.display = "none";
+
+  botaoImagem.addEventListener("click", () => {
+    inputImg.click();
+  });
+
+  inputImg.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        // verifica se já existe uma imagem
+        let img = novaTarefa.querySelector("img");
+        if (!img) {
+          img = document.createElement("img");
+          img.width = 50;
+          img.style.marginLeft = "10px";
+          novaTarefa.insertBefore(img, spanTarefa.nextSibling);
+        }
+        img.src = e.target.result; // troca a imagem
+        mensagem.textContent = "Imagem adicionada/atualizada!";
+        mensagem.style.color = "green";
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Botões padrão
   const botaoEditar = document.createElement("button");
   botaoEditar.textContent = "Editar";
   botaoEditar.className = "botao-editar";
@@ -62,7 +95,6 @@ function adicionarTarefa() {
     }
   });
 
-  // botão excluir
   const botaoExcluir = document.createElement("button");
   botaoExcluir.textContent = "Excluir";
   botaoExcluir.className = "botao-excluir";
@@ -72,7 +104,6 @@ function adicionarTarefa() {
     mensagem.style.color = "black";
   };
 
-  // botão subir
   const botaoSubir = document.createElement("button");
   botaoSubir.textContent = "↑";
   botaoSubir.className = "botao-subir";
@@ -81,7 +112,6 @@ function adicionarTarefa() {
     if (anterior) listaTarefas.insertBefore(novaTarefa, anterior);
   };
 
-  // botão descer
   const botaoDescer = document.createElement("button");
   botaoDescer.textContent = "↓";
   botaoDescer.className = "botao-descer";
@@ -90,13 +120,10 @@ function adicionarTarefa() {
     if (proximo) listaTarefas.insertBefore(proximo, novaTarefa);
   };
 
-  // adiciona botões
-  novaTarefa.append(botaoEditar, botaoExcluir, botaoSubir, botaoDescer);
-
-  // adiciona item na lista
+  // adiciona todos os botões
+  novaTarefa.append(botaoImagem, botaoEditar, botaoExcluir, botaoSubir, botaoDescer, inputImg);
   listaTarefas.appendChild(novaTarefa);
 
-  // limpa campos
   inputTarefa.value = "";
   inputArquivo.value = "";
 }

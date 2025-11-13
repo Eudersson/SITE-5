@@ -105,3 +105,18 @@ input[type="text"]:focus {
 .botao-descer:hover {
   transform: scale(1.1);
 }
+.botao-imagem {
+  margin-left: 10px;
+  background-color: #717272cb;
+  color: #0b0b0b;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 5px 6px;
+  transition: transform 0.2s;
+}
+
+.botao-imagem:hover {
+  transform: scale(1.1);
+  
+}
